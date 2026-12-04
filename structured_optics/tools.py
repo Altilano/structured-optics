@@ -60,7 +60,7 @@ def int_overlap(first_beam:object, second_beam:object)->float:
 
 #Tools for mode decomposition.
 
-def hg_proj(Beam,N):
+def hg_proj(Beam,N, polarization=None):
     """
     Project `Beam` onto the Hermite-Gaussian (HG) basis, up to order N
     in each index.
@@ -86,13 +86,13 @@ def hg_proj(Beam,N):
     auxiliary_beam  = Beam.copy_clean()
     for n in range(N+1):
         for m in range(N+1):
-            auxiliary_beam.hg(n,m)
+            auxiliary_beam.hg(n,m, polarization=polarization)
             overlaps[n,m] = overlap(Beam, auxiliary_beam)
     n, m =  np.meshgrid(np.arange(0, N+1, 1), np.arange(0, N+1, 1))
     return n, m, overlaps
     
 
-def lg_proj(Beam, N):
+def lg_proj(Beam, N, polarization=None):
     """
     Project `Beam` onto the Laguerre-Gaussian (LG) basis, with azimuthal
     index l ranging over -N..N and radial index p ranging over
@@ -119,7 +119,7 @@ def lg_proj(Beam, N):
     auxiliary_beam  = Beam.copy_clean()
     for l in np.arange(-N, N+1, 1):
         for p in range(int(N/2)+1):
-            auxiliary_beam.lg(l,p)
+            auxiliary_beam.lg(l,p, polarization=polarization)
             overlaps[l+N,p] = overlap(Beam, auxiliary_beam)
     p, l = np.meshgrid(np.arange(0, int(N/2)+1, 1), np.arange(-N, N+1, 1))
     return l, p, overlaps
