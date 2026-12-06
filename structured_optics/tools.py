@@ -60,7 +60,7 @@ def int_overlap(first_beam:object, second_beam:object)->float:
 
 #Tools for mode decomposition.
 
-def hg_proj(Beam,N, polarization=None):
+def hg_proj(Beam,N, polarization=None, angle = 0):
     """
     Project `Beam` onto the Hermite-Gaussian (HG) basis, up to order N
     in each index.
@@ -86,13 +86,13 @@ def hg_proj(Beam,N, polarization=None):
     auxiliary_beam  = Beam.copy_clean()
     for n in range(N+1):
         for m in range(N+1):
-            auxiliary_beam.hg(n,m, polarization=polarization)
+            auxiliary_beam.hg(n,m, polarization=polarization, angle=angle)
             overlaps[n,m] = overlap(Beam, auxiliary_beam)
     n, m =  np.meshgrid(np.arange(0, N+1, 1), np.arange(0, N+1, 1))
     return n, m, overlaps
     
 
-def lg_proj(Beam, N, polarization=None):
+def lg_proj(Beam, N, polarization=None, angle = 0):
     """
     Project `Beam` onto the Laguerre-Gaussian (LG) basis, with azimuthal
     index l ranging over -N..N and radial index p ranging over
@@ -119,12 +119,12 @@ def lg_proj(Beam, N, polarization=None):
     auxiliary_beam  = Beam.copy_clean()
     for l in np.arange(-N, N+1, 1):
         for p in range(int(N/2)+1):
-            auxiliary_beam.lg(l,p, polarization=polarization)
+            auxiliary_beam.lg(l,p, polarization=polarization, angle=angle)
             overlaps[l+N,p] = overlap(Beam, auxiliary_beam)
     p, l = np.meshgrid(np.arange(0, int(N/2)+1, 1), np.arange(-N, N+1, 1))
     return l, p, overlaps
     
-def hg_basis(Beam, N, waist = None, norm1 = False):
+def hg_basis(Beam, N, polarization = None, angle = 0,waist = None, norm1 = False):
     """
     Build an array of Hermite-Gaussian basis mode fields, for all
     (n, m) with n, m in 0..N.
@@ -155,16 +155,16 @@ def hg_basis(Beam, N, waist = None, norm1 = False):
     aux = Beam.copy_clean()
     if waist != None:
         aux.waist = waist
-    basis = np.empty((N+1, N+1, Beam.Dy, Beam.Dx), dtype = 'complex')
+    basis = np.empty((N+1, N+1, Beam.pol, Beam.Dy, Beam.Dx), dtype = 'complex')
     for n in range(N+1):
         for m in range(N+1):
-            aux.hg(n, m)
-            basis[n, m] = aux.Ex
+            aux.hg(n, m, polarization=polarization, angle=angle)
+            basis[n, m] = aux.field
     if norm1 == True:
         basis = basis/np.max(basis)
     return basis
 
-def lg_basis(Beam, N, waist=None, norm1=False):
+def lg_basis(Beam, N, polarization=None, angle=0, waist=None, norm1=False):
     """
     Build an array of Laguerre-Gaussian basis mode fields, indexed on
     an (n, m) grid (n, m in 0..N) rather than directly by (l, p).
@@ -203,18 +203,18 @@ def lg_basis(Beam, N, waist=None, norm1=False):
     aux = Beam.copy_clean()
     if waist != None:
         aux.waist = waist
-    basis = np.empty((N+1, N+1, Beam.Dy, Beam.Dx), dtype = 'complex')
+    basis = np.empty((N+1, N+1, Beam.pol, Beam.Dy, Beam.Dx), dtype = 'complex')
     for n in range(N+1):
         for m in range(N+1):
             l = m-n
             p = min(n,m)
-            aux.lg(l, p)
-            basis[n, m] = aux.Ex
+            aux.lg(l, p, polarization=polarization, angle=angle)
+            basis[n, m] = aux.field
     if norm1 == True:
         basis = basis/np.max(basis)
     return basis
 
-def bessel_basis(Beam, Nmax, waist=None, norm1=False):
+def bessel_basis(Beam, Nmax, polarization=None, angle=0, waist=None, norm1=False):
     """
     Build an array of Bessel-beam basis fields, for orders
     n = -Nmax..Nmax.
@@ -247,9 +247,9 @@ def bessel_basis(Beam, Nmax, waist=None, norm1=False):
     if waist is not None:
         aux.waist = waist
     # basis[n] = Bessel beam of order n
-    basis = np.empty((2*Nmax+1, aux.Dy, aux.Dx), dtype='complex')
+    basis = np.empty((2*Nmax+1, aux.pol, aux.Dy, aux.Dx), dtype='complex')
     for n in range(2*Nmax+1):
-        aux.bessel(n-Nmax)   # or aux.bessel(n, theta=...)
+        aux.bessel(n-Nmax, polarization=polarization, angle=angle)   # or aux.bessel(n, theta=...)
         basis[n] = aux.field
     if norm1:
         basis = basis / np.max(np.abs(basis))

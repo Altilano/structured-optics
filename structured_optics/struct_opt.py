@@ -89,9 +89,15 @@ class Beam(BeamDiagnostics):
         #Physical properties
         self.lamb = lamb                 
         self.waist = waist   
-        self.pol = pol_dim     
+        self.pol = pol_dim   
 
-
+    def __repr__(self):
+        return "Beam object with atributes: \n" +  \
+            f"nix={self.nix}m, niy={self.niy}m,\n" + \
+            f"Dx={self.Dx},  Dy={self.Dy}, \n" + \
+            f"waist={self.waist}m, \n" + \
+            f"lamb={self.lamb}m, \n" + \
+            f"pol_dim={self.pol}" 
         
     @property
     def dx(self):

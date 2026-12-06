@@ -11,7 +11,8 @@ b1 = Beam(nix=5e-3,
           waist = 1e-3,
           lamb = 633e-9,
           pol_dim=2)
-
+print(b1)
+exit()
 
 b1.Ex = hg(b1, N=0, M=0) #- 1j*hg(b1, N=1, M=1)
 b1 = b1*restrict_mask(HWP(np.pi/4), AngularSection(np.pi/2, np.pi))
