@@ -798,7 +798,7 @@ class Beam(BeamDiagnostics):
 
     #Linear Algebra with modes utils
 
-    def build_from_coefs_and_basis(self, coefs:np.ndarray, basis:np.ndarray, pol_index:int = 0) -> object:
+    def build_from_coefs_and_basis(self, coefs:np.ndarray, basis:np.ndarray, pol_index:int = None) -> object:
         """
         Build the field as a linear combination of basis modes weighted by coefs. Basis can be constructed with tools.py functions like hg_basis().
 

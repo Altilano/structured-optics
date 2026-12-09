@@ -11,8 +11,10 @@ from structured_optics import Beam
 LAMBDA = 633e-9
 
 
-def _make_beam(pol_dim=1, Dx=128, Dy=None, nix=6e-3, niy=None, waist=1e-3, lamb=LAMBDA):
-    return Beam(nix=nix, Dx=Dx, niy=niy, Dy=Dy, waist=waist, lamb=lamb, pol_dim=pol_dim)
+def _make_beam(pol_dim=1, Dx=128, Dy=None, nix=6e-3, niy=None, waist=1e-3,
+               lamb=LAMBDA, x0=0, y0=0):
+    return Beam(nix=nix, Dx=Dx, niy=niy, Dy=Dy, waist=waist, lamb=lamb,
+                pol_dim=pol_dim, x0=x0, y0=y0)
 
 
 @pytest.fixture

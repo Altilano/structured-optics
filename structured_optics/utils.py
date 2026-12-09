@@ -41,6 +41,66 @@ def rotated_mode(func):  #add angle to rotate modes analyticaly
 
     return wrapper
 
+def _pol_choice(Beam, polarization):
+    """
+    Unit-norm polarization vector of length Beam.pol, matching what
+    Beam.hg / _set_mode does (the Jones vector is normalized to unit length).
+    polarization=None -> Ex only.
+    """
+    if polarization is None:
+        v = np.zeros(Beam.pol, dtype=complex)
+        v[0] = 1.0
+        return v
+    v = np.asarray(polarization, dtype=complex)
+    if v.shape != (Beam.pol,):
+        raise ValueError(f"polarization must have {Beam.pol} components, got {v.shape}.")
+    norm = np.linalg.norm(v)
+    if norm == 0:
+        raise ValueError("polarization vector must not be zero.")
+    return v / norm
+
+def _hg_axis(coord, order, w0, z, lamb):
+    """
+    1D HG factors u_n(coord), n = 0..order, including the Gouy/curvature
+    phase and amplitude. Returns shape (order+1, *coord.shape).
+    """
+    k = 2*np.pi/lamb
+    zr = np.pi*w0**2/lamb
+    q0 = 1j*zr
+    q = -z + q0
+    wz = w0*np.sqrt(1 + (z/zr)**2)
+
+    xi = np.sqrt(2)*coord/wz
+
+    # psi_n = H_n(xi)/sqrt(2^n n!), normalized recurrence (stable for large n)
+    psi = np.empty((order + 1,) + coord.shape, dtype=complex)
+    psi[0] = 1.0
+    if order >= 1:
+        psi[1] = np.sqrt(2)*xi
+    for n in range(1, order):
+        psi[n+1] = np.sqrt(2/(n+1))*xi*psi[n] - np.sqrt(n/(n+1))*psi[n-1]
+
+    gouy = (-np.conjugate(q)/q)**(np.arange(order + 1)/2)
+    gouy = gouy.reshape((-1,) + (1,)*coord.ndim)
+
+    C0 = np.sqrt(np.sqrt(2/np.pi)*q0/(q*w0))
+    env = C0*np.exp(-1j*k*coord**2/(2*q))
+    return gouy*psi*env
+
+def _hg_axes(Beam, N, M, wx, wy, z):
+    """
+    2d version of _hg_axis, returning the 1D HG factors along x and y."""
+    x = np.asarray(Beam.x) - Beam.x0      # (1, Dx), or (Dy, Dx) inside rotated_grid
+    y = np.asarray(Beam.y) - Beam.y0      # (Dy, 1), or (Dy, Dx) inside rotated_grid
+    ux = _hg_axis(x, N, wx, z, Beam.lamb)
+    uy = _hg_axis(y, M, wy, z, Beam.lamb)
+    phase = np.exp(1j*2*np.pi/Beam.lamb*z)
+    return ux, uy, phase
+
+def _outer(ux, uy):
+    """ux: (A, *cx), uy: (B, *cy) -> (A, B, Dy, Dx) by broadcasting."""
+    return ux[:, None]*uy[None, :]
+
 
 def herm(X, N):              #hermite polynomial
     """
@@ -858,7 +918,7 @@ def zernikes_phase(beam, coefs, strengths,):
 
 
 #builder util
-def _build_from_coefs_and_basis(Beam, coefs, basis, pol_index=0):
+def _build_from_coefs_and_basis(Beam, coefs, basis, pol_index=None):
     """
     Reconstruct a field as a weighted sum of basis modes.
 
@@ -880,16 +940,36 @@ def _build_from_coefs_and_basis(Beam, coefs, basis, pol_index=0):
     Beam
         Beam with the reconstructed field.
     """
-    field = np.einsum(
-        "ij,ijyx->yx",
-        coefs,
-        basis,
-        optimize=True,
-    )
+    coefs = np.asarray(coefs)
+    k = coefs.ndim
 
-    if pol_index is None:
-        Beam.field[...] = field
+    if basis.shape[:k] != coefs.shape:
+        raise ValueError(
+            f"coefs shape {coefs.shape} does not match the leading axes "
+            f"of basis {basis.shape}."
+        )
+    
+    field = np.tensordot(coefs, basis, axes=k)
+    target = Beam.field                         
+
+    if field.ndim == 3:
+        if target.ndim == 3 and field.shape[0] != target.shape[0]:
+            raise ValueError(
+                f"basis has {field.shape[0]} polarization components, "
+                f"but Beam.field has {target.shape[0]}."
+            )
+        if pol_index is None:
+            target[...] = field
+        else:
+            target[pol_index] = field[pol_index]
+
+    elif field.ndim == 2:
+        if pol_index is None:
+            target[...] = field          
+        else:
+            target[pol_index] = field
+
     else:
-        Beam.field[pol_index] = field
+        raise ValueError(f"Unexpected field dimensions: {field.shape}")
 
     return Beam

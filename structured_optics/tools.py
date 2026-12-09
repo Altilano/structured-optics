@@ -1,4 +1,6 @@
 import numpy as np
+from structured_optics.utils import _hg_axes, _outer, _pol_choice
+from structured_optics.modes import rotated_mode
 
 __all__ = ["overlap", "int_overlap", "hg_proj", "lg_proj", "hg_basis", "lg_basis", "bessel_basis"]
 
@@ -124,45 +126,28 @@ def lg_proj(Beam, N, polarization=None, angle = 0):
     p, l = np.meshgrid(np.arange(0, int(N/2)+1, 1), np.arange(-N, N+1, 1))
     return l, p, overlaps
     
-def hg_basis(Beam, N, polarization = None, angle = 0,waist = None, norm1 = False):
-    """
-    Build an array of Hermite-Gaussian basis mode fields, for all
-    (n, m) with n, m in 0..N.
 
-    Parameters
-    ----------
-    Beam : object
-        Template Beam instance (grid, wavelength, etc. are taken from
-        it via `Beam.copy_clean()`); not modified.
-    N : int
-        Maximum HG index (inclusive) along both `n` and `m`.
-    waist : float, optional
-        If given, overrides the auxiliary beam's waist before
-        generating each mode. If `None` (default), the template
-        beam's own waist is used.
-    norm1 : bool, optional
-        If True, the whole basis array is divided by its maximum value
-        (a single global normalization, not a per-mode one). Defaults
-        to False.
+@rotated_mode
+def fast_hg_modes(Beam, N, z=0, waist=None, wx=None, wy=None):
+    w = Beam.waist if waist is None else waist
+    wx = w if wx is None else wx
+    wy = w if wy is None else wy
+    ux, uy, phase = _hg_axes(Beam, N, N, wx, wy, z)    # 3 values, no `sep`
+    return _outer(ux, uy)*phase                        # (N+1, N+1, Dy, Dx)
 
-    Returns
-    -------
-    np.ndarray
-        Complex array of shape (N+1, N+1, Beam.Dy, Beam.Dx), where
-        `basis[n, m]` is the transverse `Ex` field of the HG(n, m)
-        mode.
-    """
-    aux = Beam.copy_clean()
-    if waist != None:
-        aux.waist = waist
-    basis = np.empty((N+1, N+1, Beam.pol, Beam.Dy, Beam.Dx), dtype = 'complex')
-    for n in range(N+1):
-        for m in range(N+1):
-            aux.hg(n, m, polarization=polarization, angle=angle)
-            basis[n, m] = aux.field
-    if norm1 == True:
-        basis = basis/np.max(basis)
+@rotated_mode
+def hg_basis(Beam, N, polarization=None, waist=None, norm1=False, z=0):
+    modes = fast_hg_modes(Beam, N, z=z, waist=waist)  
+    if isinstance(polarization, str) and polarization == "all":
+        jones = np.eye(Beam.pol, dtype=complex)
+        basis = modes[None, :, :, None]*jones[:, None, None, :, None, None]
+    else:
+        jones = _pol_choice(Beam, polarization)
+        basis = modes[:, :, None]*jones[None, None, :, None, None]
+    if norm1:
+        basis = basis/np.max(np.abs(basis))
     return basis
+
 
 def lg_basis(Beam, N, polarization=None, angle=0, waist=None, norm1=False):
     """
