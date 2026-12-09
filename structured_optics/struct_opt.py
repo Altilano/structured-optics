@@ -403,7 +403,7 @@ class Beam(BeamDiagnostics):
         return self._set_mode(lg(self, l, p, z, angle=angle),  polarization=polarization)
 
 
-    def bessel(self, N: int, z: float = 0, angle:float=0, polarization:list=None) -> object:
+    def nbessel(self, N: int, z: float = 0, angle:float=0, polarization:list=None) -> object:
         """
         Set the field to an ideal (non-diffracting) Bessel mode of order N, 
         analytically propagated to distance z.

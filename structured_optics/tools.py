@@ -319,7 +319,7 @@ def bessel_basis(Beam, Nmax, polarization=None, angle=0, waist=None, norm1=False
     # basis[n] = Bessel beam of order n
     basis = np.empty((2*Nmax+1, aux.pol, aux.Dy, aux.Dx), dtype='complex')
     for n in range(2*Nmax+1):
-        aux.bessel(n-Nmax, polarization=polarization, angle=angle)   # or aux.bessel(n, theta=...)
+        aux.nbessel(n-Nmax, polarization=polarization, angle=angle)   # or aux.nbessel(n, theta=...)
         basis[n] = aux.field
     if norm1:
         basis = basis / np.max(np.abs(basis))
