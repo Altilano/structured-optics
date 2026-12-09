@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1376,7 +1376,7 @@ Default is 0.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="numpy.ndarray">ndarray</span></code>
+                  <code>ndarray</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1616,7 +1616,7 @@ Default is 0.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="numpy.ndarray">ndarray</span></code>
+                  <code>ndarray</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1841,7 +1841,7 @@ Default is 0.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="numpy.ndarray">ndarray</span></code>
+                  <code>ndarray</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -2034,7 +2034,7 @@ Default is 0.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="numpy.ndarray">ndarray</span></code>
+                  <code>ndarray</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -2120,7 +2120,7 @@ Default is 0.</p>
     <span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">((</span><span class="n">Beam</span><span class="o">.</span><span class="n">x</span><span class="o">-</span><span class="n">Beam</span><span class="o">.</span><span class="n">x0</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="n">Beam</span><span class="o">.</span><span class="n">y</span><span class="o">-</span><span class="n">Beam</span><span class="o">.</span><span class="n">y0</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
     <span class="n">phi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">Beam</span><span class="o">.</span><span class="n">y</span><span class="o">-</span><span class="n">Beam</span><span class="o">.</span><span class="n">y0</span><span class="p">,</span> <span class="n">Beam</span><span class="o">.</span><span class="n">x</span><span class="o">-</span><span class="n">Beam</span><span class="o">.</span><span class="n">x0</span><span class="p">)</span>
     <span class="n">F</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span><span class="o">*</span><span class="n">kz</span><span class="o">*</span><span class="n">z</span><span class="p">)</span> <span class="o">*</span> <span class="n">jv</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">N</span><span class="p">),</span> <span class="n">kr</span><span class="o">*</span><span class="n">r</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="n">j</span><span class="o">*</span><span class="n">N</span><span class="o">*</span><span class="n">phi</span><span class="p">))</span>
-    <span class="n">F</span> <span class="o">=</span> <span class="n">F</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">F</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span><span class="o">*</span><span class="p">(</span><span class="mi">4</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">nix</span><span class="o">/</span><span class="n">Beam</span><span class="o">.</span><span class="n">Dx</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">Beam</span><span class="o">.</span><span class="n">niy</span><span class="o">/</span><span class="n">Beam</span><span class="o">.</span><span class="n">Dy</span><span class="p">))</span>
+    <span class="n">F</span> <span class="o">=</span> <span class="n">F</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">F</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">dx</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">dy</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">F</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -2223,7 +2223,7 @@ component, in meters.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="numpy.ndarray">ndarray</span></code>
+                  <code>ndarray</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -2299,7 +2299,7 @@ component, in meters.</p>
     <span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">((</span><span class="n">Beam</span><span class="o">.</span><span class="n">x</span><span class="o">-</span><span class="n">Beam</span><span class="o">.</span><span class="n">x0</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="n">Beam</span><span class="o">.</span><span class="n">y</span><span class="o">-</span><span class="n">Beam</span><span class="o">.</span><span class="n">y0</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
     <span class="n">F</span> <span class="o">=</span> <span class="n">jv</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">N</span><span class="p">),</span><span class="n">rad</span><span class="o">*</span><span class="n">r</span><span class="o">/</span><span class="n">Beam</span><span class="o">.</span><span class="n">waist</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">*</span>\
         <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="n">j</span><span class="o">*</span><span class="n">N</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">Beam</span><span class="o">.</span><span class="n">y</span><span class="o">-</span><span class="n">Beam</span><span class="o">.</span><span class="n">y0</span><span class="p">,</span> <span class="n">Beam</span><span class="o">.</span><span class="n">x</span><span class="o">-</span><span class="n">Beam</span><span class="o">.</span><span class="n">x0</span><span class="p">))</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="p">(</span><span class="n">r</span><span class="o">/</span><span class="n">Beam</span><span class="o">.</span><span class="n">waist</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
-    <span class="n">F</span> <span class="o">=</span> <span class="n">F</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">F</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span><span class="o">*</span><span class="p">(</span><span class="mi">4</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">nix</span><span class="o">/</span><span class="n">Beam</span><span class="o">.</span><span class="n">Dx</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">Beam</span><span class="o">.</span><span class="n">niy</span><span class="o">/</span><span class="n">Beam</span><span class="o">.</span><span class="n">Dy</span><span class="p">))</span>
+    <span class="n">F</span> <span class="o">=</span> <span class="n">F</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">F</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">dx</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">dy</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">F</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -2420,7 +2420,7 @@ indices are set to <code>+1</code>.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="numpy.ndarray">ndarray</span></code>
+                  <code>ndarray</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -2532,7 +2532,7 @@ indices are set to <code>+1</code>.</p>
         <span class="n">r2</span> <span class="o">=</span> <span class="p">(</span><span class="n">Beam</span><span class="o">.</span><span class="n">x</span> <span class="o">-</span> <span class="n">x0</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="n">Beam</span><span class="o">.</span><span class="n">y</span> <span class="o">-</span> <span class="n">y0</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
         <span class="n">lg</span> <span class="o">=</span> <span class="n">arg</span><span class="o">**</span><span class="n">exp_pow</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">r2</span><span class="o">/</span><span class="n">N</span> <span class="o">/</span> <span class="p">((</span><span class="n">Beam</span><span class="o">.</span><span class="n">waist</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
         <span class="n">F</span> <span class="o">*=</span> <span class="n">lg</span>
-    <span class="n">F</span> <span class="o">=</span> <span class="n">F</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">F</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span><span class="o">*</span><span class="p">(</span><span class="mi">4</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">nix</span><span class="o">/</span><span class="n">Beam</span><span class="o">.</span><span class="n">Dx</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">Beam</span><span class="o">.</span><span class="n">niy</span><span class="o">/</span><span class="n">Beam</span><span class="o">.</span><span class="n">Dy</span><span class="p">))</span>
+    <span class="n">F</span> <span class="o">=</span> <span class="n">F</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">F</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">dx</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">dy</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">F</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -2686,7 +2686,7 @@ Default is 0.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="numpy.ndarray">ndarray</span></code>
+                  <code>ndarray</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -2796,7 +2796,7 @@ Default is 0.</p>
         <span class="n">coef</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="n">j</span><span class="o">*</span><span class="n">mu</span><span class="o">*</span><span class="n">beta</span><span class="p">)</span><span class="o">*</span><span class="mi">1</span><span class="n">j</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span><span class="o">*</span><span class="p">(</span><span class="n">Ma</span><span class="o">-</span><span class="n">l</span><span class="p">)</span><span class="o">*</span><span class="n">theta_0</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">*</span><span class="p">(</span><span class="n">Ma</span><span class="o">-</span><span class="n">l</span><span class="p">))</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span><span class="o">*</span><span class="p">(</span><span class="n">m</span><span class="o">-</span><span class="n">l</span><span class="p">)</span><span class="o">*</span><span class="n">beta</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span><span class="o">*</span><span class="n">mu</span><span class="o">*</span><span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">))</span>
         <span class="n">F</span> <span class="o">+=</span> <span class="n">coef</span><span class="o">*</span><span class="p">(</span><span class="n">lg</span><span class="p">(</span><span class="n">Beam</span><span class="p">,</span><span class="n">l</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="n">z</span><span class="p">))</span> 
 
-    <span class="n">F</span> <span class="o">=</span> <span class="n">F</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">F</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span><span class="o">*</span><span class="p">(</span><span class="mi">4</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">nix</span><span class="o">/</span><span class="n">Beam</span><span class="o">.</span><span class="n">Dx</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">Beam</span><span class="o">.</span><span class="n">niy</span><span class="o">/</span><span class="n">Beam</span><span class="o">.</span><span class="n">Dy</span><span class="p">))</span>
+    <span class="n">F</span> <span class="o">=</span> <span class="n">F</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">F</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">dx</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">dy</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">F</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -2951,7 +2951,7 @@ Default is 0.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="numpy.ndarray">ndarray</span></code>
+                  <code>ndarray</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3059,7 +3059,7 @@ Default is 0.</p>
         <span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">floor</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">Ma</span><span class="p">)</span> <span class="o">+</span> <span class="n">n_modes</span><span class="o">/</span><span class="mi">2</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">l</span><span class="p">))</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span>
         <span class="n">F</span> <span class="o">+=</span> <span class="n">coef</span><span class="o">*</span><span class="p">(</span><span class="n">lg</span><span class="p">(</span><span class="n">Beam</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="n">z</span><span class="p">))</span> 
 
-    <span class="n">F</span> <span class="o">=</span> <span class="n">F</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">F</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span><span class="o">*</span><span class="p">(</span><span class="mi">4</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">nix</span><span class="o">/</span><span class="n">Beam</span><span class="o">.</span><span class="n">Dx</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">Beam</span><span class="o">.</span><span class="n">niy</span><span class="o">/</span><span class="n">Beam</span><span class="o">.</span><span class="n">Dy</span><span class="p">))</span>
+    <span class="n">F</span> <span class="o">=</span> <span class="n">F</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">F</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">dx</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">dy</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">F</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -3191,7 +3191,7 @@ Default is 0.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="numpy.ndarray">ndarray</span></code>
+                  <code>ndarray</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3285,7 +3285,7 @@ Default is 0.</p>
     <span class="n">r2</span> <span class="o">=</span> <span class="p">(</span><span class="n">Beam</span><span class="o">.</span><span class="n">x</span><span class="o">-</span><span class="n">Beam</span><span class="o">.</span><span class="n">x0</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="n">Beam</span><span class="o">.</span><span class="n">y</span><span class="o">-</span><span class="n">Beam</span><span class="o">.</span><span class="n">y0</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
     <span class="n">gouy</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">arctan</span><span class="p">(</span><span class="n">z</span> <span class="o">/</span> <span class="n">zr</span><span class="p">)</span>
     <span class="n">F</span> <span class="o">=</span> <span class="n">Ce_xi</span> <span class="o">*</span> <span class="n">Ce_eta</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">r2</span> <span class="o">/</span> <span class="p">(</span><span class="n">wz</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span><span class="o">*</span><span class="p">(</span><span class="n">k</span><span class="o">*</span><span class="n">z</span> <span class="o">+</span> <span class="n">k</span><span class="o">*</span><span class="n">z</span><span class="o">*</span><span class="p">(</span><span class="n">r2</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">Rz</span><span class="p">)</span> <span class="o">-</span> <span class="n">gouy</span><span class="p">))</span>
-    <span class="n">F</span> <span class="o">=</span> <span class="n">F</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">F</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span><span class="o">*</span><span class="p">(</span><span class="mi">4</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">nix</span><span class="o">/</span><span class="n">Beam</span><span class="o">.</span><span class="n">Dx</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">Beam</span><span class="o">.</span><span class="n">niy</span><span class="o">/</span><span class="n">Beam</span><span class="o">.</span><span class="n">Dy</span><span class="p">))</span>
+    <span class="n">F</span> <span class="o">=</span> <span class="n">F</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">F</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">dx</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">dy</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">F</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -3417,7 +3417,7 @@ Default is 0.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="numpy.ndarray">ndarray</span></code>
+                  <code>ndarray</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3507,7 +3507,7 @@ Default is 0.</p>
     <span class="n">r2</span> <span class="o">=</span> <span class="p">(</span><span class="n">Beam</span><span class="o">.</span><span class="n">x</span><span class="o">-</span><span class="n">Beam</span><span class="o">.</span><span class="n">x0</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="n">Beam</span><span class="o">.</span><span class="n">y</span><span class="o">-</span><span class="n">Beam</span><span class="o">.</span><span class="n">y0</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
     <span class="n">gouy</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">arctan</span><span class="p">(</span><span class="n">z</span> <span class="o">/</span> <span class="n">zr</span><span class="p">)</span>
     <span class="n">F</span> <span class="o">=</span> <span class="n">So_xi</span> <span class="o">*</span> <span class="n">So_eta</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">r2</span> <span class="o">/</span> <span class="p">(</span><span class="n">wz</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span><span class="o">*</span><span class="p">(</span><span class="n">k</span><span class="o">*</span><span class="n">z</span> <span class="o">+</span> <span class="n">k</span><span class="o">*</span><span class="n">z</span><span class="o">*</span><span class="p">(</span><span class="n">r2</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">Rz</span><span class="p">)</span> <span class="o">-</span> <span class="n">gouy</span><span class="p">))</span>
-    <span class="n">F</span> <span class="o">=</span> <span class="n">F</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">F</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span><span class="o">*</span><span class="p">(</span><span class="mi">4</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">nix</span><span class="o">/</span><span class="n">Beam</span><span class="o">.</span><span class="n">Dx</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">Beam</span><span class="o">.</span><span class="n">niy</span><span class="o">/</span><span class="n">Beam</span><span class="o">.</span><span class="n">Dy</span><span class="p">))</span>
+    <span class="n">F</span> <span class="o">=</span> <span class="n">F</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">F</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">dx</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">dy</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">F</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -3658,7 +3658,7 @@ Default is 0.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="numpy.ndarray">ndarray</span></code>
+                  <code>ndarray</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3768,7 +3768,7 @@ Default is 0.</p>
     <span class="n">r2</span> <span class="o">=</span> <span class="p">(</span><span class="n">Beam</span><span class="o">.</span><span class="n">x</span><span class="o">-</span><span class="n">Beam</span><span class="o">.</span><span class="n">x0</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="n">Beam</span><span class="o">.</span><span class="n">y</span><span class="o">-</span><span class="n">Beam</span><span class="o">.</span><span class="n">y0</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
     <span class="n">gouy</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">arctan</span><span class="p">(</span><span class="n">z</span> <span class="o">/</span> <span class="n">zr</span><span class="p">)</span>
     <span class="n">F</span> <span class="o">=</span> <span class="p">(</span><span class="n">Ce_xi</span> <span class="o">*</span> <span class="n">Ce_eta</span> <span class="o">-</span> <span class="n">helicity</span><span class="o">*</span><span class="n">So_xi</span> <span class="o">*</span> <span class="n">So_eta</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">r2</span> <span class="o">/</span> <span class="p">(</span><span class="n">wz</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span><span class="o">*</span><span class="p">(</span><span class="n">k</span><span class="o">*</span><span class="n">z</span> <span class="o">+</span> <span class="n">k</span><span class="o">*</span><span class="n">z</span><span class="o">*</span><span class="p">(</span><span class="n">r2</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">Rz</span><span class="p">)</span> <span class="o">-</span> <span class="n">gouy</span><span class="p">))</span>
-    <span class="n">F</span> <span class="o">=</span> <span class="n">F</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">F</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span><span class="o">*</span><span class="p">(</span><span class="mi">4</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">nix</span><span class="o">/</span><span class="n">Beam</span><span class="o">.</span><span class="n">Dx</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">Beam</span><span class="o">.</span><span class="n">niy</span><span class="o">/</span><span class="n">Beam</span><span class="o">.</span><span class="n">Dy</span><span class="p">))</span>
+    <span class="n">F</span> <span class="o">=</span> <span class="n">F</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">F</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">dx</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">dy</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">F</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -3870,7 +3870,7 @@ the center of <code>Beam</code> (<code>Beam.x0, Beam.y0</code>) is used.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="numpy.ndarray">ndarray</span></code>
+                  <code>ndarray</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3960,7 +3960,7 @@ the center of <code>Beam</code> (<code>Beam.x0, Beam.y0</code>) is used.</p>
     <span class="n">mask</span> <span class="o">=</span> <span class="n">distances</span> <span class="o">&lt;=</span> <span class="n">radius</span>
     <span class="n">F</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">Beam</span><span class="o">.</span><span class="n">Dy</span><span class="p">,</span> <span class="n">Beam</span><span class="o">.</span><span class="n">Dx</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">'complex'</span><span class="p">)</span>
     <span class="n">F</span><span class="p">[</span><span class="n">mask</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
-    <span class="n">F</span> <span class="o">=</span> <span class="n">F</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">F</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span><span class="o">*</span><span class="p">(</span><span class="mi">4</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">nix</span><span class="o">/</span><span class="n">Beam</span><span class="o">.</span><span class="n">Dx</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">Beam</span><span class="o">.</span><span class="n">niy</span><span class="o">/</span><span class="n">Beam</span><span class="o">.</span><span class="n">Dy</span><span class="p">))</span>
+    <span class="n">F</span> <span class="o">=</span> <span class="n">F</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">F</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">dx</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">dy</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">F</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -4063,7 +4063,7 @@ is used.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="numpy.ndarray">ndarray</span></code>
+                  <code>ndarray</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -4161,7 +4161,7 @@ is used.</p>
     <span class="c1"># Set points inside square to 1</span>
     <span class="n">F</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">Beam</span><span class="o">.</span><span class="n">Dy</span><span class="p">,</span> <span class="n">Beam</span><span class="o">.</span><span class="n">Dx</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">'complex'</span><span class="p">)</span>
     <span class="n">F</span><span class="p">[</span><span class="n">mask</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
-    <span class="n">F</span> <span class="o">=</span> <span class="n">F</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">F</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span><span class="o">*</span><span class="p">(</span><span class="mi">4</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">nix</span><span class="o">/</span><span class="n">Beam</span><span class="o">.</span><span class="n">Dx</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">Beam</span><span class="o">.</span><span class="n">niy</span><span class="o">/</span><span class="n">Beam</span><span class="o">.</span><span class="n">Dy</span><span class="p">))</span>
+    <span class="n">F</span> <span class="o">=</span> <span class="n">F</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">F</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">dx</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">dy</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">F</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -4264,7 +4264,7 @@ beam center and waist.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="numpy.ndarray">ndarray</span></code>
+                  <code>ndarray</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -4424,7 +4424,7 @@ barycentric-coordinate sign tests.</p>
     <span class="n">mask</span> <span class="o">=</span> <span class="o">~</span><span class="p">(</span><span class="n">has_neg</span> <span class="o">&amp;</span> <span class="n">has_pos</span><span class="p">)</span>
     <span class="n">F</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">Beam</span><span class="o">.</span><span class="n">Dy</span><span class="p">,</span> <span class="n">Beam</span><span class="o">.</span><span class="n">Dx</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">'complex'</span><span class="p">)</span>
     <span class="n">F</span><span class="p">[</span><span class="n">mask</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
-    <span class="n">F</span> <span class="o">=</span> <span class="n">F</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">F</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span><span class="o">*</span><span class="p">(</span><span class="mi">4</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">nix</span><span class="o">/</span><span class="n">Beam</span><span class="o">.</span><span class="n">Dx</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">Beam</span><span class="o">.</span><span class="n">niy</span><span class="o">/</span><span class="n">Beam</span><span class="o">.</span><span class="n">Dy</span><span class="p">))</span>
+    <span class="n">F</span> <span class="o">=</span> <span class="n">F</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">F</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">dx</span><span class="o">*</span><span class="n">Beam</span><span class="o">.</span><span class="n">dy</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">F</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -4550,7 +4550,7 @@ as the wavelength.</p>
                 <code>parity</code>
             </td>
             <td>
-                  <code>(<span title="cos">cos</span>, <span title="sin">sin</span>)</code>
+                  <code>(cos, sin)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -4578,7 +4578,7 @@ as the wavelength.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="numpy.ndarray">ndarray</span></code>
+                  <code>ndarray</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -4836,7 +4836,7 @@ resulting mode.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="numpy.ndarray">ndarray</span></code>
+                  <code>ndarray</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -5017,10 +5017,10 @@ resulting mode.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "content.code.copy", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "content.code.copy", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

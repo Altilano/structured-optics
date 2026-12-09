@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -782,17 +782,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#structured_optics.diagnostics.BeamDiagnostics.section" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        section
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#structured_optics.diagnostics.BeamDiagnostics.int_section" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1113,17 +1102,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#structured_optics.diagnostics.BeamDiagnostics.section" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        section
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#structured_optics.diagnostics.BeamDiagnostics.int_section" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1372,7 +1350,7 @@ all field components.</p>
 <span class="sd">    -------</span>
 <span class="sd">    float</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">int_profile</span><span class="p">(</span><span class="n">pol_index</span><span class="p">))</span><span class="o">*</span><span class="p">(</span><span class="mi">4</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">nix</span><span class="o">/</span><span class="bp">self</span><span class="o">.</span><span class="n">Dx</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">niy</span><span class="o">/</span><span class="bp">self</span><span class="o">.</span><span class="n">Dy</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">int_profile</span><span class="p">(</span><span class="n">pol_index</span><span class="p">))</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">dx</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">dy</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -1410,7 +1388,7 @@ all field components.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Rayleigh range, zr = pi<em>waist</em>*2/lamb.</p>
+                <p>Rayleigh range, zr = pi*waist**2/lamb.</p>
               </div>
             </td>
           </tr>
@@ -1571,7 +1549,7 @@ all intensity components.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="ndarray">ndarray</span></code>
+                  <code>ndarray</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1710,7 +1688,7 @@ Ex/Ey/Ez respectively.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="ndarray">ndarray</span></code>
+                  <code>ndarray</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1814,7 +1792,7 @@ otherwise shape (pol, Dy, Dx).</p>
                 <code>pol_index</code>
             </td>
             <td>
-                  <code>(<span title="int">int</span>, <span title="optional">optional</span>)</code>
+                  <code>(<span title="int">int</span>, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1840,7 +1818,7 @@ otherwise shape (pol, Dy, Dx).</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="tuple">tuple</span>(<span title="x_cm">x_cm</span>, <span title="y_cm">y_cm</span>)</code>
+                  <code><span title="tuple">tuple</span>(x_cm, y_cm)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1964,7 +1942,7 @@ along x and y.</p>
                 <code>pol_index</code>
             </td>
             <td>
-                  <code>(<span title="int">int</span>, <span title="optional">optional</span>)</code>
+                  <code>(<span title="int">int</span>, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -2180,148 +2158,6 @@ about its center of mass.</p>
 <div class="doc doc-object doc-function">
 
 
-<h4 id="structured_optics.diagnostics.BeamDiagnostics.section" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">section</span>
-
-
-<a href="#structured_optics.diagnostics.BeamDiagnostics.section" class="headerlink" title="Permanent link">&para;</a></h4>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">section</span><span class="p">(</span><span class="n">ang_min</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">ang_max</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">pol_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-
-
-<p><span class="doc-section-title">Parameters:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-          <th>Default</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                <code>ang_min</code>
-            </td>
-            <td>
-                  <code><span title="float">float</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Minimum angle (radians) defining the angular wedge.</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>ang_max</code>
-            </td>
-            <td>
-                  <code><span title="float">float</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Maximum angle (radians) defining the angular wedge.</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>pol_index</code>
-            </td>
-            <td>
-                  <code><span title="int">int</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Polarization component to extract the section from.</p>
-              </div>
-            </td>
-            <td>
-                  <code>0</code>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="ndarray">ndarray</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Complex field values restricted to the angular wedge [ang_min, ang_max].</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-            <details class="mkdocstrings-source">
-              <summary>Source code in <code>structured_optics\diagnostics.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">187</span>
-<span class="normal">188</span>
-<span class="normal">189</span>
-<span class="normal">190</span>
-<span class="normal">191</span>
-<span class="normal">192</span>
-<span class="normal">193</span>
-<span class="normal">194</span>
-<span class="normal">195</span>
-<span class="normal">196</span>
-<span class="normal">197</span>
-<span class="normal">198</span>
-<span class="normal">199</span>
-<span class="normal">200</span>
-<span class="normal">201</span>
-<span class="normal">202</span>
-<span class="normal">203</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">section</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ang_min</span><span class="p">:</span><span class="nb">float</span><span class="p">,</span> <span class="n">ang_max</span><span class="p">:</span><span class="nb">float</span><span class="p">,</span> <span class="n">pol_index</span><span class="p">:</span><span class="nb">int</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    ang_min : float</span>
-<span class="sd">        Minimum angle (radians) defining the angular wedge.</span>
-<span class="sd">    ang_max : float</span>
-<span class="sd">        Maximum angle (radians) defining the angular wedge.</span>
-<span class="sd">    pol_index : int, optional</span>
-<span class="sd">        Polarization component to extract the section from.</span>
-
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    ndarray</span>
-<span class="sd">        Complex field values restricted to the angular wedge [ang_min, ang_max].</span>
-<span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">get_section</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ang_min</span><span class="p">,</span> <span class="n">ang_max</span><span class="p">,</span> <span class="n">pol_index</span> <span class="o">=</span> <span class="n">pol_index</span><span class="p">)</span>
-</code></pre></div></td></tr></table></div>
-            </details>
-    </div>
-
-</div>
-
-<div class="doc doc-object doc-function">
-
-
 <h4 id="structured_optics.diagnostics.BeamDiagnostics.int_section" class="doc doc-heading">
             <span class="doc doc-object-name doc-function-name">int_section</span>
 
@@ -2408,7 +2244,7 @@ about its center of mass.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="ndarray">ndarray</span></code>
+                  <code>ndarray</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -2422,23 +2258,23 @@ about its center of mass.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>structured_optics\diagnostics.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">205</span>
-<span class="normal">206</span>
-<span class="normal">207</span>
-<span class="normal">208</span>
-<span class="normal">209</span>
-<span class="normal">210</span>
-<span class="normal">211</span>
-<span class="normal">212</span>
-<span class="normal">213</span>
-<span class="normal">214</span>
-<span class="normal">215</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">215</span>
 <span class="normal">216</span>
 <span class="normal">217</span>
 <span class="normal">218</span>
 <span class="normal">219</span>
 <span class="normal">220</span>
-<span class="normal">221</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">int_section</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ang_min</span><span class="p">:</span><span class="nb">float</span><span class="p">,</span> <span class="n">ang_max</span><span class="p">:</span><span class="nb">float</span><span class="p">,</span> <span class="n">pol_index</span><span class="p">:</span><span class="nb">int</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="normal">221</span>
+<span class="normal">222</span>
+<span class="normal">223</span>
+<span class="normal">224</span>
+<span class="normal">225</span>
+<span class="normal">226</span>
+<span class="normal">227</span>
+<span class="normal">228</span>
+<span class="normal">229</span>
+<span class="normal">230</span>
+<span class="normal">231</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">int_section</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ang_min</span><span class="p">:</span><span class="nb">float</span><span class="p">,</span> <span class="n">ang_max</span><span class="p">:</span><span class="nb">float</span><span class="p">,</span> <span class="n">pol_index</span><span class="p">:</span><span class="nb">int</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -2454,7 +2290,7 @@ about its center of mass.</p>
 <span class="sd">    ndarray</span>
 <span class="sd">        Intensity |field|^2 within the angular wedge [ang_min, ang_max].</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">section</span><span class="p">(</span><span class="n">ang_min</span><span class="p">,</span> <span class="n">ang_max</span><span class="p">,</span> <span class="n">pol_index</span> <span class="o">=</span> <span class="n">pol_index</span><span class="p">))</span><span class="o">**</span><span class="mi">2</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_section_field</span><span class="p">(</span><span class="n">ang_min</span><span class="p">,</span> <span class="n">ang_max</span><span class="p">,</span> <span class="n">pol_index</span><span class="p">))</span><span class="o">**</span><span class="mi">2</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2564,23 +2400,23 @@ about its center of mass.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>structured_optics\diagnostics.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">223</span>
-<span class="normal">224</span>
-<span class="normal">225</span>
-<span class="normal">226</span>
-<span class="normal">227</span>
-<span class="normal">228</span>
-<span class="normal">229</span>
-<span class="normal">230</span>
-<span class="normal">231</span>
-<span class="normal">232</span>
-<span class="normal">233</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">233</span>
 <span class="normal">234</span>
 <span class="normal">235</span>
 <span class="normal">236</span>
 <span class="normal">237</span>
 <span class="normal">238</span>
-<span class="normal">239</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">Power_section</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ang_min</span><span class="p">:</span><span class="nb">float</span><span class="p">,</span> <span class="n">ang_max</span><span class="p">:</span><span class="nb">float</span><span class="p">,</span> <span class="n">pol_index</span><span class="p">:</span><span class="nb">int</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="normal">239</span>
+<span class="normal">240</span>
+<span class="normal">241</span>
+<span class="normal">242</span>
+<span class="normal">243</span>
+<span class="normal">244</span>
+<span class="normal">245</span>
+<span class="normal">246</span>
+<span class="normal">247</span>
+<span class="normal">248</span>
+<span class="normal">249</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">Power_section</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ang_min</span><span class="p">:</span><span class="nb">float</span><span class="p">,</span> <span class="n">ang_max</span><span class="p">:</span><span class="nb">float</span><span class="p">,</span> <span class="n">pol_index</span><span class="p">:</span><span class="nb">int</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -2596,7 +2432,7 @@ about its center of mass.</p>
 <span class="sd">    float</span>
 <span class="sd">        Optical power contained within the angular wedge [ang_min, ang_max].</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">section</span><span class="p">(</span><span class="n">ang_min</span><span class="p">,</span> <span class="n">ang_max</span><span class="p">,</span> <span class="n">pol_index</span> <span class="o">=</span> <span class="n">pol_index</span><span class="p">))</span><span class="o">**</span><span class="mi">2</span><span class="o">*</span><span class="p">(</span><span class="mi">4</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">nix</span><span class="o">/</span><span class="bp">self</span><span class="o">.</span><span class="n">Dx</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">niy</span><span class="o">/</span><span class="bp">self</span><span class="o">.</span><span class="n">Dy</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_section_field</span><span class="p">(</span><span class="n">ang_min</span><span class="p">,</span> <span class="n">ang_max</span><span class="p">,</span> <span class="n">pol_index</span><span class="p">))</span><span class="o">**</span><span class="mi">2</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">dx</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">dy</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2643,15 +2479,15 @@ about its center of mass.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>structured_optics\diagnostics.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">241</span>
-<span class="normal">242</span>
-<span class="normal">243</span>
-<span class="normal">244</span>
-<span class="normal">245</span>
-<span class="normal">246</span>
-<span class="normal">247</span>
-<span class="normal">248</span>
-<span class="normal">249</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">norm_beam</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>                                       
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">251</span>
+<span class="normal">252</span>
+<span class="normal">253</span>
+<span class="normal">254</span>
+<span class="normal">255</span>
+<span class="normal">256</span>
+<span class="normal">257</span>
+<span class="normal">258</span>
+<span class="normal">259</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">norm_beam</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>                                       
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -2706,15 +2542,15 @@ about its center of mass.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>structured_optics\diagnostics.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">251</span>
-<span class="normal">252</span>
-<span class="normal">253</span>
-<span class="normal">254</span>
-<span class="normal">255</span>
-<span class="normal">256</span>
-<span class="normal">257</span>
-<span class="normal">258</span>
-<span class="normal">259</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">Max_int1</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>                                         
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">261</span>
+<span class="normal">262</span>
+<span class="normal">263</span>
+<span class="normal">264</span>
+<span class="normal">265</span>
+<span class="normal">266</span>
+<span class="normal">267</span>
+<span class="normal">268</span>
+<span class="normal">269</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">Max_int1</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>                                         
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -2800,10 +2636,10 @@ about its center of mass.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "content.code.copy", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "content.code.copy", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
