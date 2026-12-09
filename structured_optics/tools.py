@@ -137,6 +137,91 @@ def fast_hg_modes(Beam, N, z=0, waist=None, wx=None, wy=None):
 
 @rotated_mode
 def hg_basis(Beam, N, polarization=None, waist=None, norm1=False, z=0):
+    """
+    Build the Hermite-Gaussian basis HG_{n,m} for all n, m in 0..N.
+
+    The beam is only read (grid, wavelength, waist and center); its field
+    is not modified. Each mode is evaluated analytically at propagation
+    distance ``z`` and can be rotated with the ``angle`` keyword added by
+    the ``rotated_mode`` decorator.
+
+    The modes factorize as u_n(x) * u_m(y), so the 1D factors (Hermite
+    functions, Gaussian envelope and Gouy phase) are computed once per
+    order and combined by broadcasting, instead of once per (n, m) pair.
+    The Hermite functions come from the normalized three-term recurrence.
+
+    Parameters
+    ----------
+    Beam : Beam
+        Template beam defining the grid, wavelength, waist, center
+        (``x0``, ``y0``) and number of polarization components
+        (``Beam.pol``). Not modified.
+    N : int
+        Maximum mode index (inclusive) along both x and y.
+    polarization : array_like, {"all"} or None, optional
+        Polarization of every mode:
+
+        - ``None`` (default): linear along the first component (Ex).
+        - array_like of length ``Beam.pol``: Jones vector, normalized to
+          unit length (same convention as ``Beam.hg``), so ``[1, 1]`` and
+          ``[1, 1j]`` are scaled by 1/sqrt(2). Complex entries allowed.
+        - ``"all"``: build the basis for each unit polarization e_p
+          (H, V and, if ``Beam.pol == 3``, Z) and stack them along a new
+          leading axis.
+    waist : float, optional
+        Beam waist in meters, overriding ``Beam.waist`` for the whole
+        basis. If ``None`` (default), ``Beam.waist`` is used.
+    norm1 : bool, optional
+        If True, divide the whole array by its maximum absolute value
+        (one global scale, not per mode), so the largest amplitude is 1
+        and the relative amplitudes between modes are kept. Default False.
+    z : float, optional
+        Propagation distance from the waist, in meters. Default 0.
+    angle : float, optional
+        Added by ``rotated_mode``. Rotation of the modes' axes in radians
+        relative to the beam's x/y axes. Default 0. The unrotated case
+        (``angle % 2*pi == 0``) is the fastest, since the 1D factors stay
+        1D until the final product.
+
+    Returns
+    -------
+    numpy.ndarray
+        Complex128 array whose last three axes are
+        ``(pol, Beam.Dy, Beam.Dx)``:
+
+        - shape ``(N+1, N+1, Beam.pol, Beam.Dy, Beam.Dx)``, where
+          ``basis[n, m]`` is the field of HG(n, m), with ``n`` along x
+          and ``m`` along y (in the rotated frame if ``angle != 0``);
+        - shape ``(Beam.pol, N+1, N+1, Beam.pol, Beam.Dy, Beam.Dx)`` if
+          ``polarization == "all"``, where ``basis[p]`` is the basis for
+          the unit polarization e_p.
+
+    Raises
+    ------
+    ValueError
+        If ``polarization`` does not have ``Beam.pol`` components, or is
+        the zero vector.
+
+    Notes
+    -----
+    The output holds (N+1)^2 * Beam.pol * Dy * Dx complex values, 16 bytes
+    each. For example, N=3, pol=2 and a 1024x1024 grid is about 0.5 GB,
+    and ``"all"`` multiplies that by ``Beam.pol``.
+
+    The result can be combined with ``Beam.build_from_coefs_and_basis``.
+    The coefficient array must match the leading axes of the basis:
+    ``(N+1, N+1)``, or ``(Beam.pol, N+1, N+1)`` for ``"all"``.
+
+    Examples
+    --------
+    >>> b = Beam(nix=5e-3, Dx=256, waist=1e-3, lamb=633e-9, pol_dim=2)
+    >>> basis = hg_basis(b, 3, polarization=[1, 0])
+    >>> basis.shape
+    (4, 4, 2, 256, 256)
+    >>> basis = hg_basis(b, 3, polarization="all", angle=0.3)
+    >>> basis.shape
+    (2, 4, 4, 2, 256, 256)
+    """
     modes = fast_hg_modes(Beam, N, z=z, waist=waist)  
     if isinstance(polarization, str) and polarization == "all":
         jones = np.eye(Beam.pol, dtype=complex)
