@@ -97,7 +97,7 @@ def test_circle_area(beam_factory):
 # -------------------------------------------------------------- smoke ---
 
 SMOKE = {
-    "bessel": lambda b: b.bessel(3),
+    "nbessel": lambda b: b.nbessel(3),
     "gbessel": lambda b: b.gbessel(3, 1e-3),
     "lg_prod": lambda b: b.lg_prod(3),
     "frac_oam": lambda b: b.frac_oam(1.5, 5),
