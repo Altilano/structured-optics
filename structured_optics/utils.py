@@ -280,6 +280,85 @@ def _project(Beam, modes, polarization):
     return ov if allpol else ov[0]
 
 
+def _lp_modes(Beam, n_core, n_clad, kind="cos_sin", lmax=None, mmax=None, waist=None):
+    """
+    Scalar LP fiber modes of a step-index fiber (core radius `waist`,
+    default `Beam.waist`), on the beam's current grid. Same maths as
+    `modes.lp` (kind="cos_sin") and `modes.lp_hel` (kind="helical").
+
+    Only guided modes are generated: for each l = 0, 1, ... the roots of the
+    characteristic equation are found ONCE (`find_LP_roots`), instead of
+    once per mode as `get_LP_params` does. Per (l, m) the radial profile
+    (J_l inside the core, K_l outside) is computed once and shared by
+    cos/sin (or +l/-l), and the angular factors cos(l phi), sin(l phi) come
+    from powers of e^{i phi}, built by repeated multiplication.
+
+    Returns
+    -------
+    modes : ndarray, shape (K, Dy, Dx)
+    labels : list of tuples
+        (l, m, "cos"|"sin") for kind="cos_sin"; (l, m) with signed l for
+        kind="helical". `labels[i]` describes `modes[i]`, sorted by l, then m
+        (then cos before sin).
+    """
+    if kind not in ("cos_sin", "helical"):
+        raise ValueError(f'kind must be "cos_sin" or "helical", got {kind!r}.')
+    a = Beam.waist if waist is None else waist
+    if n_core <= n_clad:
+        raise ValueError(f"n_core ({n_core}) must be greater than n_clad ({n_clad}) "
+                         f"for the fiber to guide light at all.")
+    V = v_number(n_core, n_clad, a, Beam.lamb)
+    m_search = int(V/np.pi) + 2 if mmax is None else mmax
+
+    # guided modes: (l, m, u, v), l >= 0 (cutoff grows with l, so stop at the first empty l)
+    guided, l = [], 0
+    while (lmax is None or l <= lmax) and m_search >= 1:
+        us = find_LP_roots(V, l, m_search)
+        if not us:
+            break
+        guided += [(l, m, u, np.sqrt(max(V**2 - u**2, 0.0))) for m, u in enumerate(us, 1)]
+        l += 1
+
+    # output ordering
+    if kind == "cos_sin":
+        labels = [(l, m, par) for l, m, _, _ in guided
+                  for par in (("cos",) if l == 0 else ("cos", "sin"))]
+    else:
+        labels = sorted((s*l, m) for l, m, _, _ in guided
+                        for s in ((1,) if l == 0 else (1, -1)))
+        labels.sort(key=lambda t: (t[0], t[1]))
+    index = {lab: i for i, lab in enumerate(labels)}
+
+    x = np.asarray(Beam.x) - Beam.x0
+    y = np.asarray(Beam.y) - Beam.y0
+    r = np.sqrt(x**2 + y**2)                           # (Dy, Dx)
+    inside = r <= a
+    r_in, r_out = r[inside]/a, r[~inside]/a
+    eiphi = np.exp(1j*np.arctan2(y, x))                # e^{i phi}, one 2D exp in total
+
+    modes = np.zeros((len(labels), Beam.Dy, Beam.Dx), dtype=complex)
+    ang = np.ones_like(eiphi)                          # e^{i l phi}
+    cur_l = 0
+    for l, m, u, v in guided:
+        while cur_l < l:                               # l is non-decreasing
+            ang = ang*eiphi
+            cur_l += 1
+        F = np.empty(r.shape)
+        F[inside] = jv(l, u*r_in)
+        F[~inside] = (jv(l, u)/kv(l, v))*kv(l, v*r_out)
+        if kind == "cos_sin":
+            modes[index[(l, m, "cos")]] = F*ang.real
+            if l:
+                modes[index[(l, m, "sin")]] = F*ang.imag
+        else:
+            if l == 0:
+                modes[index[(0, m)]] = F/np.sqrt(2)    # as lp_hel(0, m)
+            else:
+                modes[index[(l, m)]] = F*ang/np.sqrt(2)
+                modes[index[(-l, m)]] = F*np.conj(ang)/np.sqrt(2)
+    return modes, labels
+
+
 def herm(X, N):              #hermite polynomial
     """
     Evaluate the physicists' Hermite polynomial of order N.

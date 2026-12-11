@@ -1,10 +1,10 @@
 import numpy as np
 from structured_optics.utils import (
-    rotated_mode, _hg_modes, _lg_nm_modes, _lg_lp_modes, _bessel_modes,
+    rotated_mode, _hg_modes, _lg_nm_modes, _lg_lp_modes, _bessel_modes, _lp_modes,
     _apply_polarization, _project,
 )
 
-__all__ = ["overlap", "int_overlap", "hg_proj", "lg_proj", "hg_basis", "lg_basis", "bessel_basis"]
+__all__ = ["overlap", "int_overlap", "hg_proj", "lg_proj", "hg_basis", "lg_basis", "bessel_basis", "lp_basis"]
 
 #Tools for overlaps between beams.
 def overlap(first_beam:object, second_beam:object)->complex:
@@ -332,3 +332,82 @@ def bessel_basis(Beam, Nmax, polarization=None, waist=None, norm1=False, z=0):
     """
     modes = _bessel_modes(Beam, Nmax, z=z, waist=waist)
     return _apply_polarization(modes, Beam, polarization, norm1)
+
+
+@rotated_mode
+def lp_basis(Beam, n_core, n_clad, polarization=None, kind="cos_sin",
+             lmax=None, mmax=None, waist=None, norm1=False):
+    """
+    Build the basis of guided LP modes of a step-index fiber.
+
+    The fiber core radius is ``Beam.waist`` (or ``waist``) and the
+    wavelength is ``Beam.lamb``, as in `Beam.lp` / `Beam.lp_hel`. Only the
+    modes that propagate (V above their cutoff) are included, so the number
+    of modes depends on the fiber: unlike `hg_basis`, the basis is a flat
+    list of modes, described by the returned ``labels``. The beam is only
+    read; its field is not modified.
+
+    Per (l, m), the radial profile is computed once and shared by cos/sin
+    (or +l/-l), and the characteristic equation is solved once per l.
+
+    Parameters
+    ----------
+    Beam : Beam
+        Template beam defining the grid, wavelength, core radius
+        (``Beam.waist``), center and number of polarization components.
+        Not modified.
+    n_core, n_clad : float
+        Refractive indices of the fiber core and cladding
+        (``n_core > n_clad``).
+    polarization : array_like, {"all"} or None, optional
+        Jones vector of length `Beam.pol` (normalized to unit length;
+        None means Ex only), or "all" for every unit polarization stacked
+        along a new leading axis. See `hg_basis`.
+    kind : {"cos_sin", "helical"}, optional
+        Choice of azimuthal basis. Default "cos_sin".
+
+        - ``"cos_sin"``: LP_lm^cos ~ cos(l phi) and LP_lm^sin ~ sin(l phi);
+          l = 0 has a single mode (cos).
+        - ``"helical"``: LP_lm with signed l, ~ e^{i l phi}, as `Beam.lp_hel`
+          (l and -l are the two helicities); l = 0 has a single mode.
+          Each helical mode is (cos + i sin)/sqrt(2) (and its conjugate).
+    lmax : int, optional
+        Maximum |l| to include. Default: every guided l.
+    mmax : int, optional
+        Maximum radial index m to include. Default: every guided m.
+    waist : float, optional
+        Core radius, overriding `Beam.waist`.
+    norm1 : bool, optional
+        If True, divide the whole array by its maximum absolute value
+        (one global scale, not per mode). Default False.
+    angle : float, optional
+        Added by ``rotated_mode``. Rotation of the modes' axes (radians).
+        Default 0.
+
+    Returns
+    -------
+    basis : np.ndarray
+        Complex array of shape (K, Beam.pol, Beam.Dy, Beam.Dx), or
+        (Beam.pol, K, Beam.pol, Beam.Dy, Beam.Dx) if
+        ``polarization == "all"``. `basis[i]` is the mode described by
+        ``labels[i]``. The modes have the amplitude of `Beam.lp` /
+        `Beam.lp_hel` (not individually normalized).
+    labels : list of tuple
+        ``(l, m, "cos" | "sin")`` for ``kind="cos_sin"``, or ``(l, m)`` with
+        signed ``l`` for ``kind="helical"``; sorted by l, then m.
+
+    Raises
+    ------
+    ValueError
+        If ``n_core <= n_clad``, ``kind`` is not valid, or
+        ``polarization`` has the wrong shape.
+
+    Examples
+    --------
+    >>> b = Beam(nix=40e-6, Dx=128, waist=8e-6, lamb=1.064e-6, pol_dim=2)
+    >>> basis, labels = lp_basis(b, 1.45, 1.44, polarization=[1, 0])
+    >>> basis, labels = lp_basis(b, 1.45, 1.44, kind="helical", lmax=2)
+    """
+    modes, labels = _lp_modes(Beam, n_core, n_clad, kind=kind, lmax=lmax,
+                              mmax=mmax, waist=waist)
+    return _apply_polarization(modes, Beam, polarization, norm1), labels

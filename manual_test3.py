@@ -3,21 +3,21 @@ from structured_optics import *
 import numpy as np
 
 
-b1 = Beam(nix=5e-3, 
+b1 = Beam(nix=5e-6, 
           Dx=1024,
-          waist = 1e-3,
+          waist = 1e-6,
           lamb = 633e-9,
           pol_dim=2)
 print(b1)
 
-hermite_h = hg_basis(b1, N=3, polarization=[1,0])
-hermite_v = hg_basis(b1, N=3, polarization=[0,1])
+basis, labels = lp_basis(b1, 1.6, 1.4, polarization="all", lmax = 1, mmax =1, kind="helical")
 
-hermite = hg_basis(b1, N=3, polarization=[1,1])
+print(basis.shape)
+print(labels)
 
-hermite_full = hg_basis(b1, N=3, polarization="all")
-
-print(hermite_h.shape)
+plt.imshow(np.abs(basis[0, 2, 0])**2)
+plt.show()
+exit()
 
 coefs = np.ones((4, 4))
 
