@@ -1,5 +1,5 @@
 import numpy as np
-from scipy.special import hermite, genlaguerre, jv, j0, j1, kv, jn_zeros
+from scipy.special import hermite, genlaguerre, jv, j0, j1, kv, jn_zeros, gammaln
 from scipy.optimize import brentq
 from functools import wraps
 import math
@@ -100,6 +100,184 @@ def _hg_axes(Beam, N, M, wx, wy, z):
 def _outer(ux, uy):
     """ux: (A, *cx), uy: (B, *cy) -> (A, B, Dy, Dx) by broadcasting."""
     return ux[:, None]*uy[None, :]
+
+
+# ---------------------------------------------------------------------------
+# Helpers for the fast basis builders and projectors (see tools.py).
+#
+# All "scalar mode" helpers below are NOT decorated with `rotated_mode`: they
+# read `Beam.x` / `Beam.y`, which are already rotated when the public function
+# in tools.py (decorated) runs inside `Beam.rotated_grid(angle)`.
+# ---------------------------------------------------------------------------
+
+def _hg_modes(Beam, N, z=0, waist=None, wx=None, wy=None):
+    """
+    Scalar Hermite-Gaussian modes HG(n, m), n, m in 0..N, on the beam's
+    current grid. Shape (N+1, N+1, Dy, Dx); `[n, m]` has n along x, m along y.
+
+    `waist` overrides `Beam.waist`; `wx`, `wy` (default `waist`) give an
+    astigmatic basis. Same maths as `modes.hg` / `modes.hg_astigmatic`.
+    """
+    w = Beam.waist if waist is None else waist
+    wx = w if wx is None else wx
+    wy = w if wy is None else wy
+    ux, uy, phase = _hg_axes(Beam, N, N, wx, wy, z)
+    return _outer(ux, uy)*phase
+
+
+def _lg_fields(Beam, amax, pmax, z, waist):
+    """
+    Generator of (l, p, field) for |l| <= amax and p <= pmax(|l|), with the
+    same maths as `modes.lg` (field shape (Dy, Dx)).
+
+    What is shared between modes:
+      * the Gaussian envelope and the z-dependent curvature phase (once);
+      * the angular factor r^|l| e^{i l phi}, which equals
+        (sqrt(2)/w * (x + i y))^|l| for l >= 0 and its complex conjugate for
+        l < 0, built by repeated multiplication (no arctan2 / powers);
+      * the radial factor of +l and -l (identical), computed once;
+      * the generalized Laguerre polynomials L_p^|l|, from the three-term
+        recurrence p L_p = (2p-1+a-s) L_{p-1} - (p-1+a) L_{p-2}.
+    """
+    w0 = Beam.waist if waist is None else waist
+    zr = np.pi*w0**2/Beam.lamb
+    k = 2*np.pi/Beam.lamb
+    w = w0*np.sqrt(1 + (z/zr)**2)
+    R = z**2 + zr**2                                   # same "R" as in `modes.lg`
+    zeta = np.arctan(z/zr)                             # Gouy phase per unit mode order
+
+    x = np.asarray(Beam.x) - Beam.x0                   # (1, Dx); (Dy, Dx) if rotated
+    y = np.asarray(Beam.y) - Beam.y0                   # (Dy, 1); (Dy, Dx) if rotated
+    r2 = x**2 + y**2
+    shared = np.exp(-r2/w**2 + 1j*(k*z + k*z*r2/(2*R)))
+    s = 2*r2/w**2
+    zc = (np.sqrt(2)/w)*(x + 1j*y)
+    zc_pow = np.ones_like(zc)                          # zc**a
+
+    for a in range(amax + 1):
+        L_prev, L = None, np.ones_like(s)              # L_0^a = 1
+        for p in range(pmax(a) + 1):
+            if p > 0:
+                L, L_prev = ((2*p - 1 + a - s)*L
+                             - ((p - 1 + a)*L_prev if p > 1 else 0))/p, L
+            cte = np.exp(0.5*(np.log(2/np.pi) + gammaln(p + 1) - gammaln(p + a + 1)))/w
+            radial = (cte*np.exp(-1j*(a + 2*p + 1)*zeta))*(shared*L)
+            yield a, p, radial*zc_pow
+            if a:
+                yield -a, p, radial*np.conj(zc_pow)
+        zc_pow = zc_pow*zc
+
+
+def _lg_nm_modes(Beam, N, z=0, waist=None):
+    """
+    Scalar LG modes on the (n, m) grid, n, m in 0..N, with l = m - n and
+    p = min(n, m). Shape (N+1, N+1, Dy, Dx).
+    """
+    modes = np.zeros((N + 1, N + 1, Beam.Dy, Beam.Dx), dtype=complex)
+    for l, p, F in _lg_fields(Beam, N, lambda a: N - a, z, waist):
+        n, m = (p, p + l) if l >= 0 else (p - l, p)
+        modes[n, m] = F
+    return modes
+
+
+def _lg_lp_modes(Beam, N, z=0, waist=None):
+    """
+    Scalar LG modes indexed `[l + N, p]`, l in -N..N, p in 0..N//2.
+    Shape (2N+1, N//2+1, Dy, Dx).
+    """
+    modes = np.empty((2*N + 1, N//2 + 1, Beam.Dy, Beam.Dx), dtype=complex)
+    for l, p, F in _lg_fields(Beam, N, lambda a: N//2, z, waist):
+        modes[l + N, p] = F
+    return modes
+
+
+def _bessel_modes(Beam, Nmax, z=0, waist=None):
+    """
+    Scalar normalized Bessel modes of order -Nmax..Nmax, same maths as
+    `modes.nbessel`. Shape (2*Nmax+1, Dy, Dx); `[i]` is order `i - Nmax`.
+
+    J_|N|, its normalization and the z phase are computed once per |N| and
+    shared by +N and -N, which differ only by the conjugate angular factor
+    (e^{-i N phi}).
+    """
+    w0 = Beam.waist if waist is None else waist
+    k = 2*np.pi/Beam.lamb
+    x = np.asarray(Beam.x) - Beam.x0
+    y = np.asarray(Beam.y) - Beam.y0
+    r = np.sqrt(x**2 + y**2)
+    eiphi = np.exp(1j*np.arctan2(y, x))                # e^{i phi}, one 2D exp in total
+
+    modes = np.empty((2*Nmax + 1, Beam.Dy, Beam.Dx), dtype=complex)
+    ang = np.ones_like(eiphi)                          # e^{i n phi}
+    for n in range(Nmax + 1):
+        kr = jn_zeros(n, 1)[0]/w0                      # first zero of J_n at r = waist
+        J = jv(n, kr*r)
+        J = J/np.sqrt(np.sum(J**2)*Beam.dx*Beam.dy)
+        J = J*np.exp(1j*np.sqrt(k**2 - kr**2)*z)
+        modes[Nmax + n] = J*np.conj(ang)               # order +n: e^{-i n phi}
+        if n:
+            modes[Nmax - n] = J*ang                    # order -n: e^{+i n phi}
+        ang = ang*eiphi
+    return modes
+
+
+def _apply_polarization(modes, Beam, polarization, norm1=False):
+    """
+    Attach a polarization to scalar modes.
+
+    Parameters
+    ----------
+    modes : ndarray, shape (*lead, Dy, Dx)
+    polarization : array_like, "all" or None
+        Jones vector (normalized as in `_pol_choice`), or "all" for every
+        unit polarization e_p stacked along a new leading axis.
+    norm1 : bool
+        Divide by the global maximum |value| of the result (one scale).
+
+    Returns
+    -------
+    ndarray, shape (*lead, pol, Dy, Dx), or (pol, *lead, pol, Dy, Dx) for "all".
+    Zero polarization components are never written (np.zeros is lazy), so
+    they cost almost no memory traffic.
+    """
+    allpol = isinstance(polarization, str) and polarization == "all"
+    jones = (np.eye(Beam.pol, dtype=complex) if allpol
+             else _pol_choice(Beam, polarization)[None])          # (J, pol)
+    if norm1:
+        modes = modes/(np.abs(modes).max()*np.abs(jones).max())
+    lead, spatial = modes.shape[:-2], modes.shape[-2:]
+    out = np.zeros(((Beam.pol,) if allpol else ()) + lead + (Beam.pol,) + spatial,
+                   dtype=complex)
+    for i, j in enumerate(jones):
+        target = out[i] if allpol else out
+        for c in np.flatnonzero(j):
+            target[..., c, :, :] = modes if j[c] == 1 else modes*j[c]
+    return out
+
+
+def _project(Beam, modes, polarization):
+    """
+    Normalized complex overlap of `Beam.field` with every scalar mode times a
+    polarization vector, without building the polarization-expanded basis:
+
+        ov_k = sum_c conj(j_c) <mode_k, field_c> / sqrt(<mode_k, mode_k> <field, field>)
+
+    which equals `tools.overlap(Beam, mode_k * j)` for unit-norm j.
+
+    modes : ndarray, shape (*lead, Dy, Dx)
+    Returns ndarray (*lead), or (pol, *lead) for polarization="all".
+    """
+    f = Beam.field.reshape(Beam.pol, -1)                          # (pol, S)
+    flat = modes.reshape(-1, f.shape[1])                          # (K, S)
+    inner = (flat @ f.conj().T).conj()                            # (K, pol): <mode_k, field_c>
+    norm2 = np.einsum("ks,ks->k", flat.conj(), flat).real
+    allpol = isinstance(polarization, str) and polarization == "all"
+    jones = (np.eye(Beam.pol, dtype=complex) if allpol
+             else _pol_choice(Beam, polarization)[None])          # (J, pol)
+    num = inner @ jones.conj().T                                  # (K, J)
+    ov = (num/np.sqrt(norm2[:, None]*np.vdot(f, f).real)).T       # (J, K)
+    ov = ov.reshape((jones.shape[0],) + modes.shape[:-2])
+    return ov if allpol else ov[0]
 
 
 def herm(X, N):              #hermite polynomial
@@ -927,13 +1105,18 @@ def _build_from_coefs_and_basis(Beam, coefs, basis, pol_index=None):
     Beam : object
         Beam instance whose `.field` will be overwritten.
     coefs : np.ndarray
-        Complex coefficient array, shape (N, N).
+        Complex coefficients. Their shape must match the leading axes of
+        `basis`: (N+1, N+1) for a basis of shape (N+1, N+1, [pol,] Dy, Dx),
+        or (pol, N+1, N+1) for a basis built with polarization="all", of
+        shape (pol, N+1, N+1, pol, Dy, Dx).
     basis : np.ndarray
-        Basis modes, shape (N, N, Dy, Dx).
+        Basis modes; trailing axes are (Dy, Dx) or (pol, Dy, Dx), with
+        pol equal to the number of components of `Beam.field`.
     pol_index : int or None, optional
-        Polarization/field-component index to reconstruct. If None,
-        the reconstructed field is assigned to all polarization
-        components.
+        If None, the whole reconstructed field is written (a field without
+        polarization axis is copied into every component). If an int, only
+        that component is written (taken from the basis' polarization axis
+        when it has one).
 
     Returns
     -------

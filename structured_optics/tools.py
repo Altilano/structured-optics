@@ -1,10 +1,12 @@
 import numpy as np
-from structured_optics.utils import _hg_axes, _outer, _pol_choice
-from structured_optics.modes import rotated_mode
+from structured_optics.utils import (
+    rotated_mode, _hg_modes, _lg_nm_modes, _lg_lp_modes, _bessel_modes,
+    _apply_polarization, _project,
+)
 
 __all__ = ["overlap", "int_overlap", "hg_proj", "lg_proj", "hg_basis", "lg_basis", "bessel_basis"]
 
-#Tools for 
+#Tools for overlaps between beams.
 def overlap(first_beam:object, second_beam:object)->complex:
     """
     Compute the (complex) field overlap integral between two beams.
@@ -61,11 +63,21 @@ def int_overlap(first_beam:object, second_beam:object)->float:
 
 
 #Tools for mode decomposition.
+#
+# The basis builders and the projectors share the same scalar-mode generators
+# (see utils.py), so a projection onto a basis is consistent with building it.
+# All of them accept `angle` (added by `rotated_mode`): the modes' axes are
+# rotated by evaluating them on `Beam.rotated_grid(angle)`.
 
-def hg_proj(Beam,N, polarization=None, angle = 0):
+@rotated_mode
+def hg_proj(Beam, N, polarization=None):
     """
     Project `Beam` onto the Hermite-Gaussian (HG) basis, up to order N
     in each index.
+
+    The overlaps are computed from the scalar HG modes without building
+    the polarization-expanded basis, so memory use is that of one
+    (N+1, N+1, Dy, Dx) array.
 
     Parameters
     ----------
@@ -74,27 +86,32 @@ def hg_proj(Beam,N, polarization=None, angle = 0):
     N : int
         Maximum HG index (inclusive) along both `n` and `m`; the basis
         used has (N+1) x (N+1) modes.
+    polarization : array_like, {"all"} or None, optional
+        Polarization of the basis modes (Jones vector of length
+        `Beam.pol`, normalized to unit length; None means Ex only). If
+        "all", the projection is done for every unit polarization e_p
+        and stacked along a new leading axis.
+    angle : float, optional
+        Added by ``rotated_mode``. Rotation of the modes' axes (radians)
+        relative to the beam's x/y axes. Default 0.
 
     Returns
     -------
     n, m : np.ndarray
-        Meshgrids (each of shape (N+1, N+1)) of the HG mode indices.
+        Index grids of shape (N+1, N+1) with ``n[i, j] = i`` and
+        ``m[i, j] = j``, so ``overlaps[n, m]`` is indexed consistently.
     overlaps : np.ndarray
-        Complex array of shape (N+1, N+1) where `overlaps[n, m]` is
-        `overlap(Beam, HG_{n,m})`, i.e. the complex overlap of `Beam`
-        with the HG mode of indices (n, m).
+        Complex array of shape (N+1, N+1), or (pol, N+1, N+1) for
+        ``polarization="all"``, where ``overlaps[n, m]`` is
+        `overlap(Beam, HG_{n,m})`.
     """
-    overlaps = np.zeros((N+1, N+1), dtype='complex')
-    auxiliary_beam  = Beam.copy_clean()
-    for n in range(N+1):
-        for m in range(N+1):
-            auxiliary_beam.hg(n,m, polarization=polarization, angle=angle)
-            overlaps[n,m] = overlap(Beam, auxiliary_beam)
-    n, m =  np.meshgrid(np.arange(0, N+1, 1), np.arange(0, N+1, 1))
+    overlaps = _project(Beam, _hg_modes(Beam, N), polarization)
+    n, m = np.meshgrid(np.arange(N + 1), np.arange(N + 1), indexing="ij")
     return n, m, overlaps
-    
 
-def lg_proj(Beam, N, polarization=None, angle = 0):
+
+@rotated_mode
+def lg_proj(Beam, N, polarization=None):
     """
     Project `Beam` onto the Laguerre-Gaussian (LG) basis, with azimuthal
     index l ranging over -N..N and radial index p ranging over
@@ -107,33 +124,31 @@ def lg_proj(Beam, N, polarization=None, angle = 0):
     N : int
         Controls the range of azimuthal indices (`l` from -N to N) and
         radial indices (`p` from 0 to N//2).
+    polarization : array_like, {"all"} or None, optional
+        Polarization of the basis modes (Jones vector of length
+        `Beam.pol`, normalized to unit length; None means Ex only). If
+        "all", the projection is done for every unit polarization e_p
+        and stacked along a new leading axis.
+    angle : float, optional
+        Added by ``rotated_mode``. Rotation of the modes' axes (radians)
+        relative to the beam's x/y axes. Default 0.
 
     Returns
     -------
     l, p : np.ndarray
-        Meshgrids of the LG mode indices actually used.
+        Meshgrids of the LG mode indices actually used, shape
+        (2N+1, N//2+1).
     overlaps : np.ndarray
-        Complex array of shape (2N+1, N//2 + 1) where
-        `overlaps[l+N, p]` is `overlap(Beam, LG_{l,p})`, i.e. the
-        complex overlap of `Beam` with the LG mode of indices (l, p).
+        Complex array of shape (2N+1, N//2+1), or (pol, 2N+1, N//2+1) for
+        ``polarization="all"``, where ``overlaps[l+N, p]`` is
+        `overlap(Beam, LG_{l,p})`.
     """
-    overlaps = np.zeros((int(2*N)+1, int(N/2)+1), dtype='complex')
-    auxiliary_beam  = Beam.copy_clean()
-    for l in np.arange(-N, N+1, 1):
-        for p in range(int(N/2)+1):
-            auxiliary_beam.lg(l,p, polarization=polarization, angle=angle)
-            overlaps[l+N,p] = overlap(Beam, auxiliary_beam)
-    p, l = np.meshgrid(np.arange(0, int(N/2)+1, 1), np.arange(-N, N+1, 1))
+    overlaps = _project(Beam, _lg_lp_modes(Beam, N), polarization)
+    p, l = np.meshgrid(np.arange(N//2 + 1), np.arange(-N, N + 1))
     return l, p, overlaps
-    
 
-@rotated_mode
-def fast_hg_modes(Beam, N, z=0, waist=None, wx=None, wy=None):
-    w = Beam.waist if waist is None else waist
-    wx = w if wx is None else wx
-    wy = w if wy is None else wy
-    ux, uy, phase = _hg_axes(Beam, N, N, wx, wy, z)    # 3 values, no `sep`
-    return _outer(ux, uy)*phase                        # (N+1, N+1, Dy, Dx)
+
+#Tools for basis construction.
 
 @rotated_mode
 def hg_basis(Beam, N, polarization=None, waist=None, norm1=False, z=0):
@@ -222,107 +237,98 @@ def hg_basis(Beam, N, polarization=None, waist=None, norm1=False, z=0):
     >>> basis.shape
     (2, 4, 4, 2, 256, 256)
     """
-    modes = fast_hg_modes(Beam, N, z=z, waist=waist)  
-    if isinstance(polarization, str) and polarization == "all":
-        jones = np.eye(Beam.pol, dtype=complex)
-        basis = modes[None, :, :, None]*jones[:, None, None, :, None, None]
-    else:
-        jones = _pol_choice(Beam, polarization)
-        basis = modes[:, :, None]*jones[None, None, :, None, None]
-    if norm1:
-        basis = basis/np.max(np.abs(basis))
-    return basis
+    modes = _hg_modes(Beam, N, z=z, waist=waist)
+    return _apply_polarization(modes, Beam, polarization, norm1)
 
 
-def lg_basis(Beam, N, polarization=None, angle=0, waist=None, norm1=False):
+@rotated_mode
+def lg_basis(Beam, N, polarization=None, waist=None, norm1=False, z=0):
     """
-    Build an array of Laguerre-Gaussian basis mode fields, indexed on
-    an (n, m) grid (n, m in 0..N) rather than directly by (l, p).
+    Build the Laguerre-Gaussian basis indexed on an (n, m) grid
+    (n, m in 0..N) rather than directly by (l, p).
 
-    For each (n, m), the LG mode used is `LG(l, p)` with
-    `l = m - n` and `p = min(n, m)` -- i.e. moving along a row/column
-    of the (n, m) grid sweeps through LG modes of varying azimuthal
-    index at a fixed "diagonal" relationship to the radial index. This
-    indexing is a convenience for building a square basis array; see
-    the `l`, `p` computed inside the loop if you need the actual LG
-    indices for a given (n, m).
+    For each (n, m), the mode is ``LG(l, p)`` with ``l = m - n`` and
+    ``p = min(n, m)``. This indexing is a convenience for building a
+    square basis array; use `lg_proj` if you need the (l, p) layout.
+
+    The beam is only read; its field is not modified. The envelope, the
+    angular factor ``(x + i y)^|l|`` and the Laguerre polynomials (by
+    recurrence) are shared between modes instead of recomputed for each.
 
     Parameters
     ----------
-    Beam : object
-        Template Beam instance (grid, wavelength, etc. are taken from
-        it via `Beam.copy_clean()`); not modified.
+    Beam : Beam
+        Template beam defining the grid, wavelength, waist, center and
+        number of polarization components. Not modified.
     N : int
         Maximum index (inclusive) along both `n` and `m`.
+    polarization : array_like, {"all"} or None, optional
+        Jones vector of length `Beam.pol` (normalized to unit length;
+        None means Ex only), or "all" for every unit polarization
+        stacked along a new leading axis. See `hg_basis`.
     waist : float, optional
-        If given, overrides the auxiliary beam's waist before
-        generating each mode. If `None` (default), the template
-        beam's own waist is used.
+        Overrides `Beam.waist` for the whole basis.
     norm1 : bool, optional
-        If True, the whole basis array is divided by its maximum value
-        (a single global normalization, not a per-mode one). Defaults
-        to False.
+        If True, divide the whole array by its maximum absolute value
+        (one global scale, not per mode). Default False.
+    z : float, optional
+        Propagation distance from the waist, in meters. Default 0.
+    angle : float, optional
+        Added by ``rotated_mode``. Rotation of the modes' axes (radians).
+        Default 0.
 
     Returns
     -------
     np.ndarray
-        Complex array of shape (N+1, N+1, Beam.Dy, Beam.Dx), where
-        `basis[n, m]` is the transverse `Ex` field of the
-        `LG(l=m-n, p=min(n,m))` mode.
+        Complex array of shape (N+1, N+1, Beam.pol, Beam.Dy, Beam.Dx), or
+        (Beam.pol, N+1, N+1, Beam.pol, Beam.Dy, Beam.Dx) if
+        ``polarization == "all"``, where `basis[n, m]` is the field of
+        `LG(l=m-n, p=min(n,m))`.
     """
-    aux = Beam.copy_clean()
-    if waist != None:
-        aux.waist = waist
-    basis = np.empty((N+1, N+1, Beam.pol, Beam.Dy, Beam.Dx), dtype = 'complex')
-    for n in range(N+1):
-        for m in range(N+1):
-            l = m-n
-            p = min(n,m)
-            aux.lg(l, p, polarization=polarization, angle=angle)
-            basis[n, m] = aux.field
-    if norm1 == True:
-        basis = basis/np.max(basis)
-    return basis
+    modes = _lg_nm_modes(Beam, N, z=z, waist=waist)
+    return _apply_polarization(modes, Beam, polarization, norm1)
 
-def bessel_basis(Beam, Nmax, polarization=None, angle=0, waist=None, norm1=False):
+
+@rotated_mode
+def bessel_basis(Beam, Nmax, polarization=None, waist=None, norm1=False, z=0):
     """
-    Build an array of Bessel-beam basis fields, for orders
-    n = -Nmax..Nmax.
+    Build the Bessel-beam basis for orders n = -Nmax..Nmax.
+
+    Each mode is the normalized finite-grid Bessel mode of `nbessel`
+    (first zero of J_|n| at ``r = waist``). The beam is only read; its
+    field is not modified. J_|n| is evaluated once per |n| and shared by
+    +n and -n.
 
     Parameters
     ----------
-    Beam : object
-        Template Beam instance (grid, wavelength, etc. are taken from
-        it via `Beam.copy_clean()`); not modified.
+    Beam : Beam
+        Template beam defining the grid, wavelength, waist, center and
+        number of polarization components. Not modified.
     Nmax : int
         Maximum Bessel order magnitude; orders from `-Nmax` to `Nmax`
         (inclusive) are generated, i.e. `2*Nmax + 1` modes total.
+    polarization : array_like, {"all"} or None, optional
+        Jones vector of length `Beam.pol` (normalized to unit length;
+        None means Ex only), or "all" for every unit polarization
+        stacked along a new leading axis. See `hg_basis`.
     waist : float, optional
-        If given, overrides the auxiliary beam's waist before
-        generating each mode. If `None` (default), the template
-        beam's own waist is used.
+        Overrides `Beam.waist` for the whole basis.
     norm1 : bool, optional
-        If True, the whole basis array is divided by the maximum of
-        its absolute value (a single global normalization, not a
-        per-mode one). Defaults to False.
+        If True, divide the whole array by its maximum absolute value
+        (one global scale, not per mode). Default False.
+    z : float, optional
+        Propagation distance, in meters. Default 0.
+    angle : float, optional
+        Added by ``rotated_mode``. Rotation of the modes' axes (radians).
+        Default 0.
 
     Returns
     -------
     np.ndarray
-        Complex array of shape (2*Nmax+1, Beam.Dy, Beam.Dx), where
-        `basis[n]` is the full field of the Bessel beam of order
-        `n - Nmax`.
+        Complex array of shape (2*Nmax+1, Beam.pol, Beam.Dy, Beam.Dx), or
+        (Beam.pol, 2*Nmax+1, Beam.pol, Beam.Dy, Beam.Dx) if
+        ``polarization == "all"``, where `basis[i]` is the Bessel beam of
+        order `i - Nmax`.
     """
-    aux = Beam.copy_clean()
-    if waist is not None:
-        aux.waist = waist
-    # basis[n] = Bessel beam of order n
-    basis = np.empty((2*Nmax+1, aux.pol, aux.Dy, aux.Dx), dtype='complex')
-    for n in range(2*Nmax+1):
-        aux.nbessel(n-Nmax, polarization=polarization, angle=angle)   # or aux.nbessel(n, theta=...)
-        basis[n] = aux.field
-    if norm1:
-        basis = basis / np.max(np.abs(basis))
-    return basis
-
-
+    modes = _bessel_modes(Beam, Nmax, z=z, waist=waist)
+    return _apply_polarization(modes, Beam, polarization, norm1)
